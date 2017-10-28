@@ -29,6 +29,7 @@ You can see here that you can model two independent processes just with `if` sta
 The subfolder called `src` holds class definitions for each subsystem.
 
 The `src` folder solves two problems in creating software: testing and deployment. Normally, you would just paste a source file in the same directory as your main code, and do a simple `#include "file.h"` to expose its contents. However, if you want to test a file for use with an Arduino, you'd have to create and run this test file elsewhere (in some different subdirectory). Then you'd edit the code, and then paste the final contents with your main code. Instead of doing that, we're going to ensure that your source files can be tested and deployed to main from the same location! We do this by organizing our file directory. 
+
     FlightCode.ino
     src/
         Alt/
