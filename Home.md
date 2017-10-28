@@ -41,6 +41,6 @@ The `src` folder solves two problems in creating software: testing and deploymen
             CSTemp.cpp
             CSTemp.h
 
-You can see here that within the source directory are subdirectories named after each subsystem. Within the subsystem subdirectories are: 1) you source files, and 2) your test driver (ino). Note that Arduino requires the driver code to be in a directory with the same name; this is why test code in the root directory would not work well. 
+You can see here that within the source directory are subdirectories named after each subsystem. Within the subsystem subdirectories are: 1) you source files, and 2) your test driver (.ino). Note that Arduino requires the driver code to be in a directory with the same name; this is why test code in the root directory would not work well. 
 
-With this system, our driver code
+With this system you can test your source code with a test driver, and still use that same source with `FlightCode`. Your test driver can use the normal `#include "CSTemp.h"`, but `FlightCode` will have to use the relative path `#include "src/Temp/CSTemp.h"` in order to access it.
