@@ -1,7 +1,7 @@
 Welcome to the CS2018 wiki!
 
 
-# FlightCode: Usage and Concept of Operations
+## FlightCode: Usage and Concept of Operations
 Deploy `FlightCode.ino` to the Teensy board. Refer to the EE team's wiring diagrams for most current pinout. This file should be kept as clean as possible. 
 
 
@@ -18,7 +18,14 @@ The `loop()` function will run infinitely from top to bottom as fast as possible
         // checked on every loop
         if (millis() - prevTime >= 1000) {
             mainCode(); // runs every 1 sec
+            prevTime = millis();
         }
     }
 
-You can see here that you can model two independent processes using these `if` statements in `loop()`. 
+You can see here that you can model two independent processes just with `if` statements within `loop()`. You can implement many of these 'concurrent' processes in order to ensure that complex tasks are accomplished at predefined intervals. For instance, the main code may only need to run once a second, but maybe you want the LED to blink every quarter second (or even at a variable rate). These two processes will not collide if they are done in this concurrent fashion. However, be aware that any single function should not take a long time to complete (it would be better to just avoid the use of `delay()` in the first place). Otherwise, it may affect other processes. 
+
+
+## The Source Folder: Abstracting the code
+The subfolder called `src` holds class definitions for each subsystem.
+
+The `src` folder solves two problems in creating software: testing and deployment. Normally, you would just paste a source file in the same directory as your main code, and do a simple `#include "file.h"` to expose its contents. However, if you want to test a file for use with an Arduino, you'd have to create and run this test file elsewhere (in some different subdirectory). Then you'd edit the code, and then paste the final contents with your main code. Instead of doing that, we're going to ensure that your source files can be tested and deployed to main from the same location! 
