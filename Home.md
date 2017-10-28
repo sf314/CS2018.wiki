@@ -9,7 +9,16 @@ The `setup()` function runs first after all dependencies and global objects are 
 
 The `loop()` function will run infinitely from top to bottom as fast as possible. You can therefore run several things concurrently (as if they each had a dedicated thread, for instance). This can be done by checking the current time using `millis()`, and computing a duration -- if this duration is exceeded, then run the code. In the below example, I check for serial commands constantly (no wait duration), and run main code every 1 second:
 
-`
-Hello, world
-This is text.
-`
+    void loop() {
+        // checked on every loop
+        if (Serial.available()) {
+            parse();
+        }
+        
+        // checked on every loop
+        if (millis() - prevTime >= 1000) {
+            mainCode(); // runs every 1 sec
+        }
+    }
+
+You can see here that you can model two independent processes using these `if` statements in `loop()`. 
